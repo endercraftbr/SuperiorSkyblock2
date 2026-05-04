@@ -125,6 +125,7 @@ import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.permissions.PermissionAttachmentInfo;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
@@ -3336,8 +3337,35 @@ public class SIsland implements Island {
 
     @Override
     public int getTeamLimit() {
-        return this.teamLimit.readAndGet(IntValue::get);
+        int base = this.teamLimit.readAndGet(IntValue::get);
+        int permLimit = getPermissionTeamLimit();
+        return Math.max(base, permLimit);
     }
+
+    private int getPermissionTeamLimit() {
+        if (owner == null)
+            return 0;
+        Player player = owner.asPlayer();
+        if (player == null)
+            return 0;
+        int max = 0;
+        for (PermissionAttachmentInfo info : player.getEffectivePermissions()) {
+            if (!info.getValue())
+                continue;
+            String perm = info.getPermission();
+            if (perm.length() > TEAM_LIMIT_PERM_PREFIX.length() && perm.startsWith(TEAM_LIMIT_PERM_PREFIX)) {
+                try {
+                    int value = Integer.parseInt(perm.substring(TEAM_LIMIT_PERM_PREFIX.length()));
+                    if (value > max)
+                        max = value;
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return max;
+    }
+
+    private static final String TEAM_LIMIT_PERM_PREFIX = "superior.island.teamlimit.";
 
     @Override
     public void setTeamLimit(int teamLimit) {

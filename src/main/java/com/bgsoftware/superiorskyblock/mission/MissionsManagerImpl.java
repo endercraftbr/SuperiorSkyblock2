@@ -47,6 +47,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 public class MissionsManagerImpl extends Manager implements MissionsManager {
@@ -61,6 +63,9 @@ public class MissionsManagerImpl extends Manager implements MissionsManager {
     };
 
     private final Map<String, FileClassLoader> missionTypesClassLoaders = new HashMap<>();
+
+    private static final long NO_AUTO_REWARD_NOTIFICATION_COOLDOWN_MS = 60_000L;
+    private final Map<UUID, Map<String, Long>> lastNoAutoRewardNotification = new ConcurrentHashMap<>();
 
     private final MissionsContainer missionsContainer;
 
@@ -302,10 +307,10 @@ public class MissionsManagerImpl extends Manager implements MissionsManager {
                 }
 
                 if (!shouldAutoReward) {
-                    if (canCompleteAgain(superiorPlayer, mission)) {
+                    if (shouldNotifyNoAutoReward(superiorPlayer, mission)) {
                         Message.MISSION_NO_AUTO_REWARD.send(superiorPlayer, mission.getName());
-                        return false;
                     }
+                    return false;
                 }
             }
         }
@@ -392,6 +397,18 @@ public class MissionsManagerImpl extends Manager implements MissionsManager {
             });
         }
 
+        return true;
+    }
+
+    private boolean shouldNotifyNoAutoReward(SuperiorPlayer player, Mission<?> mission) {
+        long now = System.currentTimeMillis();
+        Map<String, Long> playerMap = lastNoAutoRewardNotification
+                .computeIfAbsent(player.getUniqueId(), k -> new ConcurrentHashMap<>());
+        Long last = playerMap.get(mission.getName());
+        if (last != null && now - last < NO_AUTO_REWARD_NOTIFICATION_COOLDOWN_MS) {
+            return false;
+        }
+        playerMap.put(mission.getName(), now);
         return true;
     }
 
