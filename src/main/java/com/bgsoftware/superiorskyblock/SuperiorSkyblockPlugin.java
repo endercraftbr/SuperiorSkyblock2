@@ -45,6 +45,7 @@ import com.bgsoftware.superiorskyblock.core.values.BlockValuesManagerImpl;
 import com.bgsoftware.superiorskyblock.core.values.container.BlockValuesContainer;
 import com.bgsoftware.superiorskyblock.external.ProvidersManagerImpl;
 import com.bgsoftware.superiorskyblock.island.GridManagerImpl;
+import com.bgsoftware.superiorskyblock.island.backup.IslandBackupHandler;
 import com.bgsoftware.superiorskyblock.island.cache.IslandCacheKeys;
 import com.bgsoftware.superiorskyblock.island.container.DefaultIslandsContainer;
 import com.bgsoftware.superiorskyblock.island.flag.IslandFlags;
@@ -105,6 +106,7 @@ public class SuperiorSkyblockPlugin extends JavaPlugin implements SuperiorSkyblo
     private final StackedBlocksManagerImpl stackedBlocksHandler = new StackedBlocksManagerImpl(this, new DefaultStackedBlocksContainer());
     private final BlockValuesManagerImpl blockValuesHandler = new BlockValuesManagerImpl(this, new BlockValuesContainer(), new BlockValuesContainer());
     private final SchematicsManagerImpl schematicsHandler = new SchematicsManagerImpl(this, new DefaultSchematicsContainer());
+    private final IslandBackupHandler islandBackupHandler = new IslandBackupHandler(this);
     private final PlayersManagerImpl playersHandler = new PlayersManagerImpl(this);
     private final RolesManagerImpl rolesHandler = new RolesManagerImpl(this, new DefaultRolesContainer());
     private final MissionsManagerImpl missionsHandler = new MissionsManagerImpl(this, new DefaultMissionsContainer());
@@ -536,6 +538,10 @@ public class SuperiorSkyblockPlugin extends JavaPlugin implements SuperiorSkyblo
     @Override
     public SchematicsManagerImpl getSchematics() {
         return schematicsHandler;
+    }
+
+    public IslandBackupHandler getIslandBackupHandler() {
+        return islandBackupHandler;
     }
 
     @Override

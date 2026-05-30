@@ -10,6 +10,18 @@
 # It's recommended to set the task to have a low interval, as it might cause lag.
 calc-interval: 0
 
+# Island backup settings.
+# When enabled, the island region is captured to a .schematic file before any
+# disband (player /is disband, /is admin disband, last-member-leave, auto-purge).
+# This protects against accidental island loss. Backups are NOT pruned automatically -
+# the admin is responsible for cleaning up the folder.
+# Backups can be pasted manually via /is admin paste <name> if recovery is needed.
+island-backup:
+  enabled: true
+  # Folder relative to plugins/SuperiorSkyblock2/. Filename pattern:
+  # <ownerName>_<islandUUID>_<yyyy-MM-dd_HH-mm-ss>.schematic
+  directory: 'island-backups'
+
 # All settings related to the database of the plugin.
 database:
   # For local database, use "SQLite".

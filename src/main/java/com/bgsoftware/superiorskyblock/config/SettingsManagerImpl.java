@@ -69,8 +69,18 @@ public class SettingsManagerImpl extends Manager implements SettingsManager {
     private final IslandChestsSection islandChests = new IslandChestsSection();
     private final IslandPreviewsSection islandPreviews = new IslandPreviewsSection();
 
+    private SettingsContainer container;
+
     public SettingsManagerImpl(SuperiorSkyblockPlugin plugin) {
         super(plugin);
+    }
+
+    public boolean isIslandBackupEnabled() {
+        return container != null && container.islandBackupEnabled;
+    }
+
+    public String getIslandBackupDirectory() {
+        return container == null ? "island-backups" : container.islandBackupDirectory;
     }
 
     @Override
@@ -726,6 +736,7 @@ public class SettingsManagerImpl extends Manager implements SettingsManager {
 
     private void loadContainerFromConfig(YamlConfiguration cfg) throws ManagerLoadException {
         SettingsContainer container = new SettingsContainer(plugin, cfg);
+        this.container = container;
         this.global.setContainer(container);
         this.database.setContainer(container);
         this.defaultValues.setContainer(container);

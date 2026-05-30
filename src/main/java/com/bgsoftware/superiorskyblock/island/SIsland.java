@@ -1775,7 +1775,9 @@ public class SIsland implements Island {
 
         plugin.getMissions().getIslandMissions().forEach(this::resetMission);
 
-        resetChunks(IslandChunkFlags.ONLY_PROTECTED, () -> Profiler.end(profilerId));
+        plugin.getIslandBackupHandler().saveBackup(this, () ->
+                resetChunks(IslandChunkFlags.ONLY_PROTECTED, () -> Profiler.end(profilerId))
+        );
 
         plugin.getGrid().deleteIsland(this);
 

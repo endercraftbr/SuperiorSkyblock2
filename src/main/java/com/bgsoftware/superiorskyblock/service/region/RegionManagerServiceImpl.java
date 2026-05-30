@@ -855,9 +855,11 @@ public class RegionManagerServiceImpl implements RegionManagerService, IService 
             fromIsland.removeEffects(superiorPlayer);
 
             if (superiorPlayer.hasIslandFlyEnabled() && (toIsland == null || toIsland.isSpawn()) && !superiorPlayer.hasFlyGamemode()) {
-                player.setAllowFlight(false);
-                player.setFlying(false);
-                Message.ISLAND_FLY_DISABLED.send(player);
+                if (!player.hasPermission("superior.fly.bypass")) {
+                    player.setAllowFlight(false);
+                    player.setFlying(false);
+                    Message.ISLAND_FLY_DISABLED.send(player);
+                }
             }
         }
 

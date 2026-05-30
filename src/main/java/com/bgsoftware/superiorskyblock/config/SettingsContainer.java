@@ -244,8 +244,13 @@ public class SettingsContainer {
     public final boolean helpOnInvalidCommand;
     public final boolean cacheSchematics;
     public final Map<String, KeySet> entityCategories;
+    public final boolean islandBackupEnabled;
+    public final String islandBackupDirectory;
 
     public SettingsContainer(SuperiorSkyblockPlugin plugin, YamlConfiguration config) throws ManagerLoadException {
+        islandBackupEnabled = config.getBoolean("island-backup.enabled", true);
+        islandBackupDirectory = config.getString("island-backup.directory", "island-backups");
+
         databaseType = config.getString("database.type").toUpperCase(Locale.ENGLISH);
         databaseBackup = config.getBoolean("database.backup");
         databaseMySQLAddress = config.getString("database.address");
