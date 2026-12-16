@@ -70,11 +70,6 @@ public class CmdCoop implements IPermissibleCommand {
         if (targetPlayer == null)
             return;
 
-        if (!targetPlayer.isOnline()) {
-            Message.INVALID_PLAYER.send(superiorPlayer, args[1]);
-            return;
-        }
-
         if (island.isMember(targetPlayer)) {
             Message.ALREADY_IN_ISLAND_OTHER.send(superiorPlayer);
             return;

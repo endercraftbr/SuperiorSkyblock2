@@ -58,12 +58,14 @@ public class ComplexMessageComponent implements IMessageComponent {
     }
 
     private static MessageContent findTextComponentContent(BaseComponent[] baseComponents) {
+        StringBuilder content = new StringBuilder();
+
         for (BaseComponent baseComponent : baseComponents) {
             if (baseComponent instanceof TextComponent)
-                return MessageContent.parse(baseComponent.toLegacyText());
+                content.append(baseComponent.toLegacyText());
         }
 
-        return MessageContent.EMPTY;
+        return content.length() == 0 ? MessageContent.EMPTY : MessageContent.parse(content.toString());
     }
 
     @Override

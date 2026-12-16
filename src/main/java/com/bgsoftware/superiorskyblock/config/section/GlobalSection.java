@@ -96,6 +96,10 @@ public class GlobalSection extends SettingsContainerHolder {
         return getContainer().worldPermissions;
     }
 
+    public Collection<String> getPortalsDisabledWorlds() {
+        return getContainer().portalsDisabledWorlds;
+    }
+
     public boolean isVisitorsDamage() {
         return getContainer().visitorsDamage;
     }

@@ -116,6 +116,9 @@ public class PortalsManagerServiceImpl implements PortalsManagerService, IServic
     private EntityPortalResult handlePlayerPortalInternal(SuperiorPlayer superiorPlayer, Location portalLocation,
                                                           PortalType portalType, boolean checkImmunedPortalsStatus,
                                                           @Nullable Island island) {
+        if (isPortalWorldDisabled(portalLocation))
+            return EntityPortalResult.PORTAL_NOT_IN_ISLAND;
+
         if (island == null) {
             island = plugin.getGrid().getIslandAt(portalLocation);
 
@@ -142,6 +145,9 @@ public class PortalsManagerServiceImpl implements PortalsManagerService, IServic
 
     private EntityPortalResult handleEntityPortalInternal(Entity entity, Location portalLocation,
                                                           PortalType portalType, @Nullable Island island) {
+        if (isPortalWorldDisabled(portalLocation))
+            return EntityPortalResult.PORTAL_NOT_IN_ISLAND;
+
         if (island == null) {
             island = plugin.getGrid().getIslandAt(portalLocation);
 
@@ -308,6 +314,11 @@ public class PortalsManagerServiceImpl implements PortalsManagerService, IServic
         }
 
         return environment == portalEnvironment ? Dimensions.NORMAL : Dimensions.fromEnvironment(environment);
+    }
+
+    private boolean isPortalWorldDisabled(Location portalLocation) {
+        String worldName = portalLocation.getWorld().getName().toLowerCase(Locale.ENGLISH);
+        return plugin.getSettings().getPortalsDisabledWorlds().contains(worldName);
     }
 
 }

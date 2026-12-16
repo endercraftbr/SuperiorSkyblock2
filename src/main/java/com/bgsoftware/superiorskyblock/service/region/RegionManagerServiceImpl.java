@@ -188,11 +188,18 @@ public class RegionManagerServiceImpl implements RegionManagerService, IService 
 
             IslandPrivilege islandPrivilege = plugin.getSettings().getInteractablesMap().getRequiredPrivilege(blockKey);
 
+            Material blockType = block.getType();
+            if (islandPrivilege == null && Materials.isChest(blockType)) {
+                Key materialKey = Keys.of(blockType);
+                if (!blockKey.equals(materialKey)) {
+                    islandPrivilege = plugin.getSettings().getInteractablesMap().getRequiredPrivilege(materialKey);
+                }
+            }
+
             if (!isInteractableItem && stackedBlockAmount <= 1 && islandPrivilege == null)
                 return InteractionResult.SUCCESS;
 
             EntityType spawnType = usedItem == null ? EntityType.UNKNOWN : BukkitItems.getEntityType(usedItem);
-            Material blockType = block.getType();
             Material usedItemType = usedItem == null ? null : usedItem.getType();
 
             if (usedItem != null && Materials.isMinecart(usedItemType) ? Materials.isRail(blockType) : Materials.isBoat(blockType)) {

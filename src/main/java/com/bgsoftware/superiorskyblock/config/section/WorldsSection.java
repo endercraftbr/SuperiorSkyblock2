@@ -147,6 +147,8 @@ public class WorldsSection extends SettingsContainerHolder implements SettingsMa
 
         private final boolean isDragonFlight;
         private final BlockOffset portalOffset;
+        private final boolean dragonContainmentEnabled;
+        private final int dragonContainmentGracePeriodSeconds;
 
         public EndDimensionConfig(ConfigurationSection section, String defaultName) {
             super(section, defaultName + "_the_end");
@@ -159,14 +161,22 @@ public class WorldsSection extends SettingsContainerHolder implements SettingsMa
             } else {
                 this.portalOffset = endDragonFightPortalOffset;
             }
+
+            org.bukkit.configuration.ConfigurationSection containmentSection = section.getConfigurationSection("dragon-fight.containment");
+            this.dragonContainmentEnabled = containmentSection == null || containmentSection.getBoolean("enabled", true);
+            this.dragonContainmentGracePeriodSeconds = containmentSection == null ? 5 :
+                    Math.max(1, containmentSection.getInt("grace-period-seconds", 5));
         }
 
         public EndDimensionConfig(boolean isEnabled, boolean isUnlocked, boolean isSchematicOffset,
                                   String biome, String name, String defaultName, boolean isDragonFlight,
-                                  BlockOffset portalOffset) {
+                                  BlockOffset portalOffset, boolean dragonContainmentEnabled,
+                                  int dragonContainmentGracePeriodSeconds) {
             super(isEnabled, isUnlocked, isSchematicOffset, biome, name, defaultName + "_the_end");
             this.isDragonFlight = isDragonFlight && ServerVersion.isAtLeast(ServerVersion.v1_9);
             this.portalOffset = portalOffset;
+            this.dragonContainmentEnabled = dragonContainmentEnabled;
+            this.dragonContainmentGracePeriodSeconds = Math.max(1, dragonContainmentGracePeriodSeconds);
         }
 
         @Override
@@ -177,6 +187,16 @@ public class WorldsSection extends SettingsContainerHolder implements SettingsMa
         @Override
         public BlockOffset getPortalOffset() {
             return this.portalOffset;
+        }
+
+        @Override
+        public boolean isDragonContainmentEnabled() {
+            return this.dragonContainmentEnabled;
+        }
+
+        @Override
+        public int getDragonContainmentGracePeriodSeconds() {
+            return this.dragonContainmentGracePeriodSeconds;
         }
     }
 

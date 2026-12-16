@@ -137,6 +137,7 @@ public class SettingsContainer {
     public final int spawnSize;
     public final boolean spawnDamage;
     public final Set<String> worldPermissions;
+    public final Set<String> portalsDisabledWorlds;
     public final boolean voidTeleportMembers;
     public final boolean voidTeleportVisitors;
     public final SettingsManager.Interactables interactables;
@@ -392,7 +393,7 @@ public class SettingsContainer {
             } else {
                 dimensionConfigs.put(Dimensions.THE_END, new WorldsSection.EndDimensionConfig(
                         false, false, true, "THE_END", "", islandWorldName,
-                        false, SBlockOffset.ZERO));
+                        false, SBlockOffset.ZERO, true, 5));
             }
         }
 
@@ -420,6 +421,8 @@ public class SettingsContainer {
         spawnDamage = config.getBoolean("spawn.players-damage", false);
         worldPermissions = Collections.unmodifiableSet(new LinkedHashSet<>(config.getStringList("world-permissions")
                 .stream().map(str -> str.toUpperCase(Locale.ENGLISH)).collect(Collectors.toSet())));
+        portalsDisabledWorlds = Collections.unmodifiableSet(new LinkedHashSet<>(config.getStringList("portals.disabled-worlds")
+            .stream().map(str -> str.toLowerCase(Locale.ENGLISH)).collect(Collectors.toSet())));
         voidTeleportMembers = config.getBoolean("void-teleport.members", true);
         voidTeleportVisitors = config.getBoolean("void-teleport.visitors", true);
         interactables = loadInteractables(plugin);

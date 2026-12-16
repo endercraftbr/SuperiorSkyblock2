@@ -130,6 +130,8 @@ permissions:
             description: Show all island ratings.
           superior.island.recalc:
             description: Re-calculates the island worth.
+          superior.island.dragon.reset:
+            description: Reset the ender dragon on your island.
           superior.island.setdiscord:
             description: Set the discord of the island for island payouts.
           superior.island.setpaypal:

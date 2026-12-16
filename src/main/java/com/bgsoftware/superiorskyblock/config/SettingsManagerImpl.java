@@ -221,6 +221,11 @@ public class SettingsManagerImpl extends Manager implements SettingsManager {
     }
 
     @Override
+    public Collection<String> getPortalsDisabledWorlds() {
+        return this.global.getPortalsDisabledWorlds();
+    }
+
+    @Override
     public VoidTeleport getVoidTeleport() {
         return this.voidTeleport;
     }

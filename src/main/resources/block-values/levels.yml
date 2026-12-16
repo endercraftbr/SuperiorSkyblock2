@@ -9,4 +9,17 @@
 # To set specific spawner types, use 'MOB_SPAWNER:<ENTITY>': <AMOUNT>
 # If no level is found, the formula from config will be used.
 
-EXAMPLE: 5
+# Auto-farm crops: zero level to prevent inflation from growth/piston farms
+CACTUS: 0
+SUGAR_CANE_BLOCK: 0
+SUGAR_CANE: 0
+PUMPKIN: 0
+PUMPKIN_STEM: 0
+ATTACHED_PUMPKIN_STEM: 0
+MELON_BLOCK: 0
+MELON: 0
+MELON_STEM: 0
+ATTACHED_MELON_STEM: 0
+BAMBOO: 0
+KELP: 0
+KELP_PLANT: 0

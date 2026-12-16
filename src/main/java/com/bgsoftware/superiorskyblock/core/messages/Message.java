@@ -19,13 +19,8 @@ import com.bgsoftware.superiorskyblock.core.formatting.Formatters;
 import com.bgsoftware.superiorskyblock.core.io.Files;
 import com.bgsoftware.superiorskyblock.core.logging.Debug;
 import com.bgsoftware.superiorskyblock.core.logging.Log;
-import com.bgsoftware.superiorskyblock.core.messages.component.impl.ComplexMessageComponent;
 import com.bgsoftware.superiorskyblock.player.PlayerLocales;
 import com.bgsoftware.superiorskyblock.service.message.MessagesServiceImpl;
-import net.md_5.bungee.api.chat.BaseComponent;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.HoverEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -287,6 +282,7 @@ public enum Message {
     COMMAND_DESCRIPTION_DEMOTE,
     COMMAND_DESCRIPTION_DEPOSIT,
     COMMAND_DESCRIPTION_DISBAND,
+    COMMAND_DESCRIPTION_DRAGON,
     COMMAND_DESCRIPTION_EXPEL,
     COMMAND_DESCRIPTION_FLY,
     COMMAND_DESCRIPTION_HELP,
@@ -360,6 +356,10 @@ public enum Message {
     DISBAND_SET,
     DISBAND_SET_ALL,
     DISBAND_SET_OTHER,
+    DRAGON_RESET_DISABLED,
+    DRAGON_RESET_SUCCESS,
+    DRAGON_RESET_WORLD_NOT_GENERATED,
+    DRAGON_RESET_WORLD_NOT_UNLOCKED,
     ENTER_PVP_ISLAND,
     EXPELLED_PLAYER,
     FORMAT_BILLION,
@@ -390,35 +390,7 @@ public enum Message {
     GOT_BANNED,
     GOT_DEMOTED,
     GOT_EXPELLED,
-    GOT_INVITE {
-        @Override
-        public void send(CommandSender sender, Locale locale, Object... args) {
-            if (!(sender instanceof Player)) {
-                super.send(sender, locale, args);
-            } else {
-                String message = getMessage(locale);
-
-                if (message == null)
-                    return;
-
-                BaseComponent[] baseComponents = TextComponent.fromLegacyText(message);
-                if (!GOT_INVITE_TOOLTIP.isEmpty(locale)) {
-                    for (BaseComponent baseComponent : baseComponents)
-                        baseComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new TextComponent[]{new TextComponent(GOT_INVITE_TOOLTIP.getMessage(locale))}));
-                }
-
-                for (BaseComponent baseComponent : baseComponents)
-                    baseComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/" + plugin.getCommands().getLabel() + " accept " + args[0]));
-
-                IMessageComponent messageComponent = ComplexMessageComponent.of(baseComponents);
-                if (messageComponent != null) {
-                    PluginEvent<PluginEventArgs.SendMessage> event = PluginEventsFactory.callSendMessageEvent(sender, name(), messageComponent, args);
-                    if (!event.isCancelled())
-                        event.getArgs().messageComponent.sendMessage(sender, args);
-                }
-            }
-        }
-    },
+    GOT_INVITE,
     GOT_INVITE_TOOLTIP,
     GOT_KICKED,
     GOT_PROMOTED,

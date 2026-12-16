@@ -169,6 +169,13 @@ public interface SettingsManager {
     Collection<String> getWorldPermissions();
 
     /**
+     * A list of worlds where portal handling should be ignored by SuperiorSkyblock.
+     * Portals in these worlds will behave normally and won't redirect to island dimensions.
+     * Config path: portals.disabled-worlds
+     */
+    Collection<String> getPortalsDisabledWorlds();
+
+    /**
      * All settings related to the void teleportation.
      * Config path: void-teleport
      */
@@ -1195,6 +1202,18 @@ public interface SettingsManager {
              * Config-path: worlds.end.dragon-fight.portal-offset
              */
             BlockOffset getPortalOffset();
+
+            /**
+             * Whether dragons that leave their island should be teleported back to the portal.
+             * Config-path: worlds.end.dragon-fight.containment.enabled
+             */
+            boolean isDragonContainmentEnabled();
+
+            /**
+             * How many seconds a dragon must remain outside the island before being teleported back.
+             * Config-path: worlds.end.dragon-fight.containment.grace-period-seconds
+             */
+            int getDragonContainmentGracePeriodSeconds();
 
         }
 

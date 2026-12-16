@@ -158,6 +158,10 @@ public class CommandTabCompletes {
         return getPlayers(island.getBannedPlayers(), argument);
     }
 
+    public static List<String> getIslandCoopPlayers(Island island, String argument) {
+        return getPlayers(island.getCoopPlayers(), argument);
+    }
+
     public static List<String> getUpgrades(SuperiorSkyblockPlugin plugin, String argument) {
         return filterByArgument(plugin.getUpgrades().getUpgrades(), Upgrade::getName, argument.toLowerCase(Locale.ENGLISH));
     }

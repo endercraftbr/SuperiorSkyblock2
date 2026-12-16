@@ -166,6 +166,7 @@ public class PlayersDatabaseBridge {
             playersReplacer.updateObject("islands_bans", playerFilter, playerColumn);
             playersReplacer.updateObject("islands_bans", createFilter("banned_by", originalPlayer),
                     pool.obtain().withNameAndValue("banned_by", newPlayer.getUniqueId().toString()));
+            playersReplacer.updateObject("islands_coops", playerFilter, playerColumn);
             playersReplacer.updateObject("islands_player_permissions", playerFilter, playerColumn);
             playersReplacer.updateObject("islands_ratings", playerFilter, playerColumn);
             playersReplacer.updateObject("islands_visitors", playerFilter, playerColumn);
@@ -196,6 +197,7 @@ public class PlayersDatabaseBridge {
         playersReplacer.deleteObject("bank_transactions", playerFilter);
         playersReplacer.deleteObject("islands_bans", playerFilter);
         playersReplacer.deleteObject("islands_bans", createFilter("banned_by", superiorPlayer));
+        playersReplacer.deleteObject("islands_coops", playerFilter);
         playersReplacer.deleteObject("islands_player_permissions", playerFilter);
         playersReplacer.deleteObject("islands_ratings", playerFilter);
         playersReplacer.deleteObject("islands_visitors", playerFilter);

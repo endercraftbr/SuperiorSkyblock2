@@ -156,9 +156,11 @@ public class IslandUtils {
                 player.setFlying(true);
                 Message.ISLAND_FLY_ENABLED.send(player);
             } else if (player.getAllowFlight() && !island.hasPermission(superiorPlayer, IslandPrivileges.FLY)) {
-                player.setAllowFlight(false);
-                player.setFlying(false);
-                Message.ISLAND_FLY_DISABLED.send(player);
+                if (!player.hasPermission("superior.fly.bypass")) {
+                    player.setAllowFlight(false);
+                    player.setFlying(false);
+                    Message.ISLAND_FLY_DISABLED.send(player);
+                }
             }
         });
     }

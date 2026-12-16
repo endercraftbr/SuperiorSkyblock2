@@ -2895,6 +2895,10 @@ public interface Island extends Comparable<Island>, IMissionsHolder, IPersistent
 
         List<SuperiorPlayer> getBannedPlayers();
 
+        Builder addCoopPlayer(SuperiorPlayer superiorPlayer);
+
+        List<SuperiorPlayer> getCoopPlayers();
+
         Builder setPlayerPermission(SuperiorPlayer superiorPlayer, IslandPrivilege islandPrivilege, boolean value);
 
         Map<SuperiorPlayer, PermissionNode> getPlayerPermissions();

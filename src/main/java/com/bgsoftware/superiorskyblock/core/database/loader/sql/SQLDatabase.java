@@ -100,6 +100,11 @@ public class SQLDatabase {
                 new Column("banned_time", "BIGINT")
         );
 
+        DBSession.createTable("islands_coops",
+                new Column("island", "UUID"),
+                new Column("player", "UUID")
+        );
+
         DBSession.createTable("islands_block_limits",
                 new Column("island", "UUID"),
                 new Column("block", "UNIQUE_TEXT"),

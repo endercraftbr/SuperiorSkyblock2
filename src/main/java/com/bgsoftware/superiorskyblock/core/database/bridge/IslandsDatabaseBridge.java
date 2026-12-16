@@ -113,6 +113,26 @@ public class IslandsDatabaseBridge {
         });
     }
 
+    public static void addCoopPlayer(Island island, SuperiorPlayer superiorPlayer) {
+        runOperationIfRunning(island.getDatabaseBridge(), databaseBridge -> {
+            try (ObjectsPools.Batch<DBColumn> pool = ObjectsPools.DB_COLUMN_BATCH.obtain()) {
+                databaseBridge.insertObject("islands_coops",
+                        pool.obtain().withNameAndValue("island", island.getUniqueId().toString()),
+                        pool.obtain().withNameAndValue("player", superiorPlayer.getUniqueId().toString())
+                );
+            }
+        });
+    }
+
+    public static void removeCoopPlayer(Island island, SuperiorPlayer superiorPlayer) {
+        runOperationIfRunning(island.getDatabaseBridge(), databaseBridge -> {
+            try (ObjectsPools.Batch<DBColumn> pool = ObjectsPools.DB_COLUMN_BATCH.obtain()) {
+                DBColumn column = pool.obtain().withNameAndValue("player", superiorPlayer.getUniqueId().toString());
+                databaseBridge.deleteObject("islands_coops", createFilter(pool, "island", island, column));
+            }
+        });
+    }
+
     public static void saveCoopLimit(Island island) {
         updateIslandSettingsValue(island, "coops_limit", island.getCoopLimit());
     }
@@ -824,6 +844,8 @@ public class IslandsDatabaseBridge {
 
             if (!island.getBannedPlayers().isEmpty())
                 databaseBridge.deleteObject("islands_bans", islandFilter);
+            if (!island.getCoopPlayers().isEmpty())
+                databaseBridge.deleteObject("islands_coops", islandFilter);
             if (!island.getBlocksLimits().isEmpty())
                 databaseBridge.deleteObject("islands_block_limits", islandFilter);
             if (!island.isPersistentDataContainerEmpty())

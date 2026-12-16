@@ -396,6 +396,10 @@ worlds:
       # The format is '<offset-x>, <offset-y>, <offset-z>' (may be negative).
       # Having the offset going beyond the island-radius is an undefined behavior!
       portal-offset: '0, 0, 0'
+      # Teleport dragons back to the portal when they leave the island for too long.
+      containment:
+        enabled: true
+        grace-period-seconds: 5
 
   # The difficulty of the island worlds.
   difficulty: EASY
@@ -440,6 +444,12 @@ spawn:
 # By adding permissions to this list, players will be able to grief the world, but not
 # other islands, so use this in caution.
 world-permissions: [ ]
+
+# Settings related to portal behavior.
+portals:
+  # Worlds where island portal handling is disabled.
+  # Portals in these worlds will behave normally and won't redirect to island dimensions.
+  disabled-worlds: [ ]
 
 # When enabled, players will get teleported upon void fall.
 # If they fall not in an island, they will be teleported to spawn.
@@ -594,6 +604,9 @@ commands-cooldown:
   recalc:
     cooldown: 30000
     bypass-permission: superior.cooldown.bypass.recalc
+  dragon:
+    cooldown: 300000
+    bypass-permission: superior.cooldown.bypass.dragon
 
 # Set a cooldown for upgrading island values.
 # Cooldowns are in milliseconds.

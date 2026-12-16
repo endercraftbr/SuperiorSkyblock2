@@ -30,6 +30,7 @@ public class PlayerCommandsMap extends CommandsMap {
         registerCommand(new CmdDelWarp());
         registerCommand(new CmdDemote());
         registerCommand(new CmdDisband());
+        registerCommand(new CmdDragon());
         registerCommand(new CmdExpel());
         registerCommand(new CmdFly());
         registerCommand(new CmdHelp());

@@ -3,10 +3,12 @@ package com.bgsoftware.superiorskyblock.nms.v1_12_R1.dragon;
 import com.bgsoftware.common.annotations.Nullable;
 import com.bgsoftware.common.reflection.ReflectField;
 import com.bgsoftware.superiorskyblock.SuperiorSkyblockPlugin;
+import com.bgsoftware.superiorskyblock.api.config.SettingsManager;
 import com.bgsoftware.superiorskyblock.api.island.Island;
 import com.bgsoftware.superiorskyblock.api.world.WorldInfo;
 import com.bgsoftware.superiorskyblock.api.wrappers.SuperiorPlayer;
 import com.bgsoftware.superiorskyblock.core.IslandWorldsPlayersStrategy;
+import com.bgsoftware.superiorskyblock.core.ObjectsPools;
 import com.google.common.collect.Sets;
 import net.minecraft.server.v1_12_R1.AxisAlignedBB;
 import net.minecraft.server.v1_12_R1.BlockPosition;
@@ -81,6 +83,7 @@ public class IslandEnderDragonBattle extends EnderDragonBattle {
     private int crystalsCountTick = 0;
     private int respawnTick = 0;
     private int crystalsCount = 0;
+    private int outsideIslandTicks = 0;
     private boolean dragonKilled = false;
     private boolean previouslyKilled = false;
 
@@ -288,6 +291,40 @@ public class IslandEnderDragonBattle extends EnderDragonBattle {
 
             respawnPhase.a(this.worldServer, this, crystalsList, respawnTick++, exitPortalLocation);
         }
+
+        handleDragonContainment();
+    }
+
+    private void handleDragonContainment() {
+        SettingsManager.Worlds.DimensionConfig dimensionConfig = plugin.getSettings().getWorlds().getDimensionConfig(
+                plugin.getProviders().getWorldsProvider().getIslandsWorldDimension(this.worldServer.getWorld()));
+        if (!(dimensionConfig instanceof SettingsManager.Worlds.End))
+            return;
+
+        SettingsManager.Worlds.End endConfig = (SettingsManager.Worlds.End) dimensionConfig;
+        if (!endConfig.isDragonContainmentEnabled())
+            return;
+
+        int gracePeriodTicks = endConfig.getDragonContainmentGracePeriodSeconds() * 20;
+
+        try (ObjectsPools.Wrapper<Location> wrapper = ObjectsPools.LOCATION.obtain()) {
+            Location dragonLocation = this.entityEnderDragon.getBukkitEntity().getLocation(wrapper.getHandle());
+            if (this.island.isInsideRange(dragonLocation)) {
+                this.outsideIslandTicks = 0;
+            } else {
+                this.outsideIslandTicks++;
+                if (this.outsideIslandTicks >= gracePeriodTicks) {
+                    recenterDragon();
+                    this.outsideIslandTicks = 0;
+                }
+            }
+        }
+    }
+
+    private void recenterDragon() {
+        this.entityEnderDragon.getDragonControllerManager().setControllerPhase(DragonControllerPhase.a);
+        this.entityEnderDragon.setPositionRotation(this.islandBlockPosition.getX(), 128,
+                this.islandBlockPosition.getZ(), this.worldServer.random.nextFloat() * 360.0F, 0.0F);
     }
 
     private void countCrystals() {

@@ -308,6 +308,8 @@ public class SIsland implements Island {
             members.forEach(member -> member.setIsland(this));
         });
         this.bannedPlayers.addAll(builder.bannedPlayers);
+        this.coopPlayers.addAll(builder.coopPlayers);
+        this.coopPlayers.forEach(coopPlayer -> coopPlayer.addCoop(this));
         this.playerPermissions.putAll(builder.playerPermissions);
         this.playerPermissions.values().forEach(permissionNode -> permissionNode.setIsland(this));
         this.rolePermissions.putAll(builder.rolePermissions);
@@ -748,6 +750,8 @@ public class SIsland implements Island {
 
         superiorPlayer.addCoop(this);
         plugin.getMenus().refreshCoops(this);
+
+        IslandsDatabaseBridge.addCoopPlayer(this, superiorPlayer);
     }
 
     @Override
@@ -777,6 +781,8 @@ public class SIsland implements Island {
         });
 
         plugin.getMenus().refreshCoops(this);
+
+        IslandsDatabaseBridge.removeCoopPlayer(this, superiorPlayer);
     }
 
     @Override
@@ -1847,6 +1853,7 @@ public class SIsland implements Island {
 
         replaceVisitor(originalPlayer, newPlayer);
         replaceBannedPlayer(originalPlayer, newPlayer);
+        replaceCoopPlayer(originalPlayer, newPlayer);
         replacePermissions(originalPlayer, newPlayer);
     }
 
@@ -4687,6 +4694,17 @@ public class SIsland implements Island {
             Log.debugResult(Debug.REPLACE_PLAYER, "Action", "Replace Banned Player");
             if (newPlayer != null)
                 bannedPlayers.add(newPlayer);
+        }
+    }
+
+    private void replaceCoopPlayer(SuperiorPlayer originalPlayer, @Nullable SuperiorPlayer newPlayer) {
+        if (coopPlayers.remove(originalPlayer)) {
+            Log.debugResult(Debug.REPLACE_PLAYER, "Action", "Replace Coop Player");
+            originalPlayer.removeCoop(this);
+            if (newPlayer != null) {
+                coopPlayers.add(newPlayer);
+                newPlayer.addCoop(this);
+            }
         }
     }
 
